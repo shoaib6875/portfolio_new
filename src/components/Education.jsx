@@ -5,70 +5,48 @@ import { education } from '../data/portfolioData'
 export default function Education() {
   return (
     <section id="education" className="section-pad relative">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-8">
+        <p className="section-kicker">03 / LEARNING</p>
         <motion.h2
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.3 }}
-          className="section-heading text-3xl font-bold tracking-tight sm:text-4xl"
+          className="section-heading text-3xl font-semibold tracking-tight sm:text-4xl"
           style={{ color: 'var(--text)' }}
         >
           Education
         </motion.h2>
 
-        <div className="relative mt-5">
-          <div
-            className="absolute bottom-3 left-2.5 top-3 w-px sm:left-3"
-            style={{ background: 'linear-gradient(to bottom, var(--accent), var(--accent-2), var(--border))' }}
-          />
-
+        <div className="timeline-rail mt-6 space-y-3">
           {education.map((item, index) => (
             <motion.article
               key={`${item.institution}-${item.degree}`}
               initial={{ opacity: 0, x: -12 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.3, delay: index * 0.06 }}
-              className="relative mb-3 pl-8 last:mb-0 sm:pl-10"
+              transition={{ duration: 0.34, delay: index * 0.07 }}
+              className="timeline-row"
             >
-              <span
-                className="absolute left-1 top-4 flex h-4 w-4 items-center justify-center rounded-full sm:left-1.5"
-                style={{ border: '2px solid var(--accent)', background: 'var(--bg)' }}
-              >
-                <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
-              </span>
-
-              <div className="card p-3 sm:p-4">
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <div
-                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
-                  >
-                    <GraduationCap size={16} />
-                  </div>
+              <span className="timeline-node" />
+              <div className="card timeline-card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <div className="flex min-w-0 items-start gap-3">
+                  <span className="timeline-icon"><GraduationCap size={17} /></span>
                   <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
-                      <h3 className="text-sm font-semibold sm:text-base" style={{ color: 'var(--text)' }}>
-                        {item.degree}
-                      </h3>
-                      <span
-                        className="w-fit shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
-                        style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
-                      >
-                        {item.status}
-                      </span>
-                    </div>
-                    <p className="mt-0.5 text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
+                    <h3 className="text-sm font-semibold tracking-tight sm:text-base" style={{ color: 'var(--text)' }}>
+                      {item.degree}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
                       {item.institution}
                     </p>
                     {item.highlight && (
-                      <p className="mt-0.5 text-xs" style={{ color: 'var(--text-dim)' }}>
+                      <p className="mt-1 text-xs" style={{ color: 'var(--text-dim)' }}>
                         {item.highlight}
                       </p>
                     )}
                   </div>
                 </div>
+                <span className="timeline-tag whitespace-nowrap sm:ml-auto">{item.dates}</span>
               </div>
             </motion.article>
           ))}

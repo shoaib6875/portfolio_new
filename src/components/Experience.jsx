@@ -1,61 +1,77 @@
 import { motion } from 'framer-motion'
-import { Briefcase } from 'lucide-react'
+import { Briefcase, CalendarDays, ExternalLink, MapPin } from 'lucide-react'
 import { experience } from '../data/portfolioData'
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.45, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] } }),
-}
 
 export default function Experience() {
   return (
     <section id="experience" className="section-pad relative">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.32 }}>
-          <h2 className="section-heading text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Experience</h2>
-        </motion.div>
+      <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-8">
+        <p className="section-kicker">02 / CAREER</p>
+        <motion.h2
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.3 }}
+          className="section-heading text-3xl font-semibold tracking-tight sm:text-4xl"
+          style={{ color: 'var(--text)' }}
+        >
+          Experience
+        </motion.h2>
 
-        <div className="relative mt-7">
-          <div className="absolute left-4 top-2 bottom-2 w-px sm:left-6" style={{ background: 'linear-gradient(to bottom, var(--accent), var(--border))' }} />
-
-          {experience.map((exp, i) => (
-            <motion.div
-              key={exp.company}
-              initial="hidden"
-              whileInView="visible"
+        <div className="timeline-rail mt-6 space-y-3">
+          {experience.map((item, index) => (
+            <motion.article
+              key={item.company}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              variants={fadeUp}
-              custom={i}
-              className="relative mb-6 pl-12 last:mb-0 sm:pl-16"
+              transition={{ duration: 0.34, delay: index * 0.07 }}
+              className="timeline-row"
             >
-              <div
-                className="absolute left-2.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full sm:left-4 sm:h-5 sm:w-5"
-                style={{ border: '2px solid var(--accent)', background: 'var(--bg)' }}
-              >
-                <div className="h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2" style={{ background: 'var(--accent)' }} />
-              </div>
-
-              <div className="card p-5 sm:p-6">
-                <div className="mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                    <Briefcase size={11} /> {exp.type}
-                  </span>
+              <span className="timeline-node" />
+              <div className="card timeline-card p-4 sm:p-5">
+                <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                  <div className="min-w-0">
+                    <span className="timeline-tag"><Briefcase size={12} /> {item.type}</span>
+                    <h3 className="mt-2 text-lg font-semibold tracking-tight sm:text-xl" style={{ color: 'var(--text)' }}>
+                      {item.role}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium">
+                      <a
+                        href={item.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="experience-company-link"
+                      >
+                        {item.company}
+                        <ExternalLink size={13} aria-hidden="true" />
+                      </a>
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs" style={{ color: 'var(--text-dim)' }}>
+                    {item.dates && (
+                      <p className="inline-flex items-center gap-1.5">
+                        <CalendarDays size={13} /> {item.dates}
+                      </p>
+                    )}
+                    <p className="inline-flex items-center gap-1.5">
+                      <MapPin size={13} /> {item.location}
+                    </p>
+                  </div>
                 </div>
-                <h3 className="text-xl font-semibold" style={{ color: 'var(--text)' }}>{exp.role}</h3>
-                <p className="mt-1 text-sm font-medium" style={{ color: 'var(--text-muted)' }}>
-                  {exp.company}{exp.location && <span style={{ color: 'var(--text-dim)' }}> · {exp.location}</span>}
+                <p className="mt-3 max-w-3xl text-sm leading-6" style={{ color: 'var(--text-muted)' }}>
+                  {item.description}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{exp.description}</p>
-                <ul className="mt-3 space-y-1.5">
-                  {exp.responsibilities.map((r) => (
-                    <li key={r} className="flex items-start gap-2.5 text-sm" style={{ color: 'var(--text-dim)' }}>
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full" style={{ background: 'var(--accent)' }} />
-                      {r}
+                <ul className="mt-4 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+                  {item.responsibilities.map((responsibility) => (
+                    <li key={responsibility} className="flex items-start gap-2 text-xs leading-5 sm:text-[13px]" style={{ color: 'var(--text-dim)' }}>
+                      <span className="timeline-bullet" />
+                      {responsibility}
                     </li>
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

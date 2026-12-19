@@ -3,34 +3,21 @@ export const personalInfo = {
   shortName: "Shoaib",
   title: "Java Backend & Full Stack Developer",
   location: "Delhi, India",
-  email: "shoaibakhtar14082002@gmail.com",
+  email: "sakhtar082003@gmail.com",
   github: "https://github.com/shoaib6875",
   linkedin: "https://www.linkedin.com/in/shoaib-akhtar-a8a07b220/",
   resume: "/Shoaib_Akhtar_Resume.pdf",
 
   roles: [
-    "Java Backend Developer",
-    "Full Stack Developer",
-    "Cloud & DevOps Engineer",
-    "Software Engineer",
+    "AI Development",
+    "Java Backend Development",
+    "AWS & Cloud",
   ],
 
   tagline:
     "Final-year B.Tech student at MSIT, Delhi, building full-stack products and cloud-powered systems.",
 };
 
-
-export const about = {
-  intro: `Final-year B.Tech student at Maharaja Surajmal Institute of Technology (MSIT), Delhi (2027 batch), with a Diploma in Computer Engineering from Jamia Millia Islamia.`,
-  body: `At Ikeda Limited (Finkeda), I worked with AWS EC2/RDS, auto-scaling, CI/CD pipelines, and Kibana log syncing. I build backend and full-stack applications with Java, React, Python, and cloud technologies.`,
-  closing: `I enjoy building reliable backend systems and polished full-stack products.`,
-  currentlyExploring: ["Spring Boot", "Cloud infrastructure", "AI workflows"],
-  stats: [
-    { label: "Education", value: "MSIT · 2027" },
-    { label: "Focus", value: "Backend & Full-Stack" },
-    { label: "Cloud", value: "AWS / DevOps" },
-  ],
-};
 
 export const skills = {
   Backend: [
@@ -131,34 +118,33 @@ export const projects = [
 
 export const experience = [
   {
-    role: "DevOps / Cloud Intern",
-    company: "Ikeda Limited (Finkeda)",
-    location: "India",
+    role: "Technical Intern – Summer",
+    company: "Ikeda Limited",
+    companyUrl: "https://www.linkedin.com/company/finkeda/home/",
+    location: "Noida, India",
     type: "Internship",
+    dates: "Jun 2025 – Aug 2025",
     description:
-      "Worked on AWS cloud infrastructure, CI/CD automation, application deployments, and centralized log syncing.",
+      "Supported cloud infrastructure, observability, and deployment automation across AWS-based systems.",
     responsibilities: [
-      "Worked with AWS EC2 and RDS",
-      "Configured and supported auto-scaling",
-      "Assisted with CI/CD pipelines",
-      "Synced and investigated application logs using Kibana",
+      "Managed AWS infrastructure including EC2, S3, and RDS instances.",
+      "Configured log syncing and monitoring pipelines using Kibana.",
+      "Implemented OS hardening, auto-scaling groups, and CI/CD automation workflows.",
     ],
   },
 ];
 
 export const education = [
   {
-    degree: "Diploma in Computer Engineering",
-    institution: "Jamia Millia Islamia, Delhi",
-    field: "Computer Science Engineering",
-    status: "Completed Jan 2024",
+    degree: "B.Tech in Information Technology",
+    institution: "Maharaja Surajmal Institute of Technology (MSIT), New Delhi",
+    dates: "Aug 2024 – June 2027",
   },
   {
-    degree: "Bachelor of Technology (B.Tech)",
-    institution: "Maharaja Surajmal Institute of Technology (MSIT), Delhi",
-    field: "Computer Science / Information Technology",
-    status: "Aug 2024 - May 2027",
-    highlight: "Final-year student · 2027 batch",
+    degree: "Diploma in Computer Engineering",
+    institution: "Jamia Millia Islamia (JMI), New Delhi",
+    field: "Computer Science Engineering",
+    dates: "Feb 2021 – Jan 2024",
   },
 ];
 
@@ -182,9 +168,9 @@ export const whatIBuild = [
 
 export const navLinks = [
   { name: "Home", href: "#home" },
-  { name: "About", href: "#about" },
   { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
   { name: "Experience", href: "#experience" },
+  { name: "Education", href: "#education" },
+  { name: "Projects", href: "#projects" },
   { name: "Contact", href: "#contact" },
 ];

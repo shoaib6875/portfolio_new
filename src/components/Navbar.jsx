@@ -21,14 +21,14 @@ export default function Navbar({ activeSection }) {
   return (
     <>
       <header className="glass-nav fixed inset-x-0 top-0 z-50 py-2.5">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 sm:px-7 lg:px-8">
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
             className="group flex items-center gap-2.5"
           >
             <div
-              className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-transform group-hover:scale-105"
+              className="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-transform group-hover:scale-105"
               style={{
                 background: 'linear-gradient(135deg, var(--accent), var(--accent-cyan), var(--accent-2))',
                 color: theme === 'dark' ? '#0b0f19' : '#fff',
@@ -41,7 +41,7 @@ export default function Navbar({ activeSection }) {
             </span>
           </a>
 
-          <nav className="hidden items-center gap-0.5 md:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
             {navLinks.map((link) => {
               const active = activeSection === link.href.slice(1)
               return (
@@ -49,7 +49,7 @@ export default function Navbar({ activeSection }) {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(link.href) }}
-                  className={`relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                  className={`relative rounded-lg px-3 py-2 text-[12px] font-medium transition-colors ${
                     active
                       ? 'text-[var(--text)]'
                       : 'text-[var(--text-muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--text)]'
@@ -69,8 +69,8 @@ export default function Navbar({ activeSection }) {
             })}
           </nav>
 
-          <div className="hidden items-center gap-1.5 md:flex">
-            <div className="rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
+          <div className="hidden items-center gap-1.5 lg:flex">
+            <div className="theme-toggle rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
               <button
                 onClick={toggleTheme}
                 className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
@@ -101,7 +101,7 @@ export default function Navbar({ activeSection }) {
               href={personalInfo.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-sm font-medium transition-all"
+              className="ml-1 flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition-all"
               style={{
                 border: '1px solid var(--accent)',
                 background: 'var(--accent-soft)',
@@ -113,8 +113,8 @@ export default function Navbar({ activeSection }) {
             </a>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
-            <div className="rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
+          <div className="flex items-center gap-2 lg:hidden">
+            <div className="theme-toggle rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
               <button
                 onClick={toggleTheme}
                 className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
@@ -128,6 +128,7 @@ export default function Navbar({ activeSection }) {
               className="rounded-xl p-2 text-[var(--text)] transition-colors hover:bg-[var(--accent-soft)]"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
             >
               {mobileOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
@@ -137,14 +138,15 @@ export default function Navbar({ activeSection }) {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 md:hidden">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-40 lg:hidden">
             <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.5)' }} onClick={() => setMobileOpen(false)} />
             <motion.nav
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="absolute right-0 top-0 h-full w-[280px] p-6 pt-20 shadow-2xl"
+              id="mobile-navigation"
+              className="absolute right-0 top-0 h-full w-[min(88vw,360px)] p-6 pt-20 shadow-2xl backdrop-blur-2xl"
               style={{ background: 'var(--bg-elevated)', borderLeft: '1px solid var(--border)' }}
               aria-label="Mobile navigation"
             >

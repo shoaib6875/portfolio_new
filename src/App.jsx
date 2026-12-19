@@ -1,16 +1,15 @@
 import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Experience from './components/Experience'
 import Education from './components/Education'
-import WhatIBuild from './components/WhatIBuild'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
-import BackgroundEffects from './components/BackgroundEffects'
+import Background3D from './components/Background3D'
 
 function App() {
   const [activeSection, setActiveSection] = useState('home')
@@ -30,22 +29,22 @@ function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
-      <BackgroundEffects />
-      <ScrollProgress />
-      <Navbar activeSection={activeSection} />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Education />
-        <WhatIBuild />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="relative isolate min-h-screen" style={{ background: 'var(--bg)', color: 'var(--text)' }}>
+        <Background3D />
+        <ScrollProgress />
+        <Navbar activeSection={activeSection} />
+        <main>
+          <Hero />
+          <Skills />
+          <Experience />
+          <Education />
+          <Projects />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   )
 }
 
