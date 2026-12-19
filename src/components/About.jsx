@@ -10,13 +10,13 @@ export default function About() {
   return (
     <section id="about" className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} variants={fadeUp}>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} variants={fadeUp}>
           <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>About Me</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Building with purpose</h2>
         </motion.div>
 
-        <div className="mt-11 grid gap-10 lg:grid-cols-5 lg:gap-14">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-50px' }} className="space-y-5 lg:col-span-3">
+        <div className="mt-7 grid gap-6 lg:grid-cols-5 lg:gap-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} className="space-y-4 lg:col-span-3">
             <motion.p variants={fadeUp} custom={0} className="text-base leading-relaxed sm:text-lg" style={{ color: 'var(--text-muted)' }}>{about.intro}</motion.p>
             <motion.p variants={fadeUp} custom={1} className="text-base leading-relaxed" style={{ color: 'var(--text-dim)' }}>{about.body}</motion.p>
             <motion.p variants={fadeUp} custom={2} className="text-base leading-relaxed" style={{ color: 'var(--text-dim)' }}>{about.closing}</motion.p>
@@ -30,9 +30,9 @@ export default function About() {
             </motion.div>
           </motion.div>
 
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-50px' }} className="grid grid-cols-2 gap-3 lg:col-span-2 lg:grid-cols-1">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }} className="grid grid-cols-2 gap-3 lg:col-span-2 lg:grid-cols-1">
             {about.stats.map((stat, i) => (
-              <motion.div key={stat.label} variants={fadeUp} custom={i} className="card p-5">
+              <motion.div key={stat.label} variants={fadeUp} custom={i} className="card p-4">
                 <p className="text-xs font-medium uppercase tracking-wider" style={{ color: 'var(--text-dim)' }}>{stat.label}</p>
                 <p className="mt-1.5 text-lg font-semibold" style={{ color: 'var(--text)' }}>{stat.value}</p>
               </motion.div>

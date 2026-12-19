@@ -5,15 +5,8 @@ import { navLinks, personalInfo } from '../data/portfolioData'
 import { useTheme } from '../context/ThemeContext'
 
 export default function Navbar({ activeSection }) {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
@@ -27,12 +20,8 @@ export default function Navbar({ activeSection }) {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'glass-nav py-3' : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
+      <header className="glass-nav fixed inset-x-0 top-0 z-50 py-2.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 sm:px-6 lg:px-8">
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); handleNavClick('#home') }}
@@ -60,8 +49,11 @@ export default function Navbar({ activeSection }) {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(link.href) }}
-                  className="relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors"
-                  style={{ color: active ? 'var(--text)' : 'var(--text-muted)' }}
+                  className={`relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors ${
+                    active
+                      ? 'text-[var(--text)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--accent-soft)] hover:text-[var(--text)]'
+                  }`}
                 >
                   {active && (
                     <motion.span
@@ -78,22 +70,20 @@ export default function Navbar({ activeSection }) {
           </nav>
 
           <div className="hidden items-center gap-1.5 md:flex">
-            <button
-              onClick={toggleTheme}
-              className="rounded-lg p-2 transition-colors"
-              style={{ color: 'var(--text-muted)' }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text)'; e.currentTarget.style.background = 'var(--accent-soft)' }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; e.currentTarget.style.background = 'transparent' }}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
+            <div className="rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
+              <button
+                onClick={toggleTheme}
+                className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+            </div>
             <a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg p-2 transition-colors"
-              style={{ color: 'var(--text-muted)' }}
+              className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
               aria-label="GitHub"
             >
               <Github size={18} />
@@ -102,8 +92,7 @@ export default function Navbar({ activeSection }) {
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg p-2 transition-colors"
-              style={{ color: 'var(--text-muted)' }}
+              className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
               aria-label="LinkedIn"
             >
               <Linkedin size={18} />
@@ -124,23 +113,23 @@ export default function Navbar({ activeSection }) {
             </a>
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
-            <button
-              onClick={toggleTheme}
-              className="rounded-lg p-2"
-              style={{ color: 'var(--text-muted)' }}
-              aria-label="Toggle theme"
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </button>
+          <div className="flex items-center gap-2 md:hidden">
+            <div className="rounded-xl border p-0.5" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
+              <button
+                onClick={toggleTheme}
+                className="rounded-lg p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]"
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              </button>
+            </div>
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="rounded-lg p-2"
-              style={{ color: 'var(--text)' }}
+              className="rounded-xl p-2 text-[var(--text)] transition-colors hover:bg-[var(--accent-soft)]"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileOpen ? <X size={21} /> : <Menu size={21} />}
             </button>
           </div>
         </div>

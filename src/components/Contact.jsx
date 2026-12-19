@@ -38,23 +38,23 @@ export default function Contact() {
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.45 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.32 }}
           className="text-center"
         >
           <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Contact</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Let's Build Something Great.</h2>
-          <p className="mx-auto mt-4 max-w-xl" style={{ color: 'var(--text-muted)' }}>
+          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
             I'm always interested in discussing software engineering, backend development, full-stack projects and new opportunities.
           </p>
         </motion.div>
 
-        <div className="mt-11 grid gap-8 lg:grid-cols-5 lg:gap-12">
+        <div className="mt-7 grid gap-5 lg:grid-cols-5 lg:gap-8">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.08 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.32, delay: 0.05 }}
             className="flex flex-col gap-3 lg:col-span-2"
           >
             {[
@@ -67,7 +67,7 @@ export default function Contact() {
                 href={item.href}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener noreferrer' : undefined}
-                className="card flex items-center gap-4 p-4"
+                className="card flex items-center gap-3 p-3.5"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
                   <item.icon size={18} />
@@ -83,10 +83,10 @@ export default function Contact() {
           <motion.form
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.12 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.32, delay: 0.08 }}
             onSubmit={handleSubmit}
-            className="card p-6 sm:p-8 lg:col-span-3"
+            className="card p-5 sm:p-6 lg:col-span-3"
             noValidate
           >
             {status === 'success' ? (
@@ -98,7 +98,7 @@ export default function Contact() {
                 </p>
               </div>
             ) : (
-              <div className="space-y-4">
+              <div className="space-y-3">
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-medium" style={{ color: 'var(--text-muted)' }}>Name</label>
                   <input id="name" type="text" value={form.name} onChange={handleChange('name')} placeholder="Your name" className="input-field" style={errors.name ? { borderColor: '#ef4444' } : {}} aria-invalid={!!errors.name} />

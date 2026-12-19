@@ -23,7 +23,7 @@ export default function Skills() {
   return (
     <section id="skills" className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.45 }}>
+        <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.32 }}>
           <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Skills</p>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Technologies I work with</h2>
           <p className="mt-3 max-w-2xl" style={{ color: 'var(--text-muted)' }}>
@@ -31,13 +31,13 @@ export default function Skills() {
           </p>
         </motion.div>
 
-        <div className="mt-11 space-y-9">
+        <div className="mt-7 space-y-6">
           {Object.entries(skills).map(([category, items]) => (
-            <motion.div key={category} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-30px' }}>
-              <motion.h3 variants={fadeUp} custom={0} className="mb-3.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-dim)' }}>
+            <motion.div key={category} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.15 }}>
+              <motion.h3 variants={fadeUp} custom={0} className="mb-2.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--text-dim)' }}>
                 {category}
               </motion.h3>
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {items.map((skill, i) => {
                   const Icon = iconMap[skill.icon] || Code
                   return (

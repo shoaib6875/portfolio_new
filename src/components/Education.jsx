@@ -4,14 +4,14 @@ import { education } from '../data/portfolioData'
 
 export default function Education() {
   return (
-    <section id="education" className="relative pb-16 pt-2 sm:pb-20">
+    <section id="education" className="relative py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-50px' }}
-          transition={{ duration: 0.4 }}
-          className="mb-6"
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.32 }}
+          className="mb-4"
         >
           <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
             Education
@@ -21,17 +21,17 @@ export default function Education() {
           </h2>
         </motion.div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-3 md:grid-cols-2">
           {education.map((edu, i) => (
             <motion.div
               key={`${edu.institution}-${edu.degree}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="card p-6 sm:p-7"
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.32, delay: i * 0.06 }}
+              className="card p-5"
             >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                 <div
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
                   style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}

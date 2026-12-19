@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Github, Linkedin, ArrowRight, Mail } from 'lucide-react'
+import { Github, Linkedin, ArrowRight } from 'lucide-react'
 import { personalInfo } from '../data/portfolioData'
 
 function RotatingRoles({ roles }) {
@@ -46,10 +46,10 @@ function CodeWindow() {
         <div className="space-y-1.5 p-5 font-mono text-[13px] leading-relaxed text-slate-300 sm:text-sm">
           <p><span className="text-violet-400">public class</span> <span className="text-cyan-300">Developer</span> {'{'}</p>
           <p className="pl-4"><span className="text-violet-400">String</span> name = <span className="text-emerald-400">"Shoaib Akhtar"</span>;</p>
-          <p className="pl-4"><span className="text-violet-400">String</span> role = <span className="text-emerald-400">"Backend Engineer"</span>;</p>
+          <p className="pl-4"><span className="text-violet-400">String</span> role = <span className="text-emerald-400">"Full-Stack Engineer"</span>;</p>
           <p className="pl-4"><span className="text-violet-400">String[]</span> stack = {'{'}</p>
-          <p className="pl-8 text-emerald-400">"Java", "Spring Boot", "React",</p>
-          <p className="pl-8 text-emerald-400">"PostgreSQL", "AWS", "Docker"</p>
+          <p className="pl-8 text-emerald-400">"Java", "Spring Boot", "Next.js",</p>
+          <p className="pl-8 text-emerald-400">"PostgreSQL", "AWS", "FastAPI"</p>
           <p className="pl-4">{'};'}</p>
           <p className="pl-4"><span className="text-violet-400">boolean</span> openToWork = <span className="text-orange-400">true</span>;</p>
           <p>{'}'}<span className="cursor-blink ml-0.5 inline-block h-4 w-1.5 bg-cyan-400 align-middle" /></p>
@@ -78,31 +78,15 @@ function CodeWindow() {
 }
 
 export default function Hero() {
-  const scrollTo = (id) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-
   return (
-    <section id="home" className="relative flex min-h-screen items-center pt-20">
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-5 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-24">
+    <section id="home" className="hero-section relative flex flex-col items-center overflow-hidden pb-12 pt-24">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-8 px-5 py-6 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-8">
         <div className="max-w-xl">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium"
-            style={{ border: '1px solid var(--accent)', background: 'var(--accent-soft)', color: 'var(--accent)' }}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50" style={{ background: 'var(--accent)' }} />
-              <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--accent)' }} />
-            </span>
-            Open to Internships & Full-time Roles
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.15rem] lg:leading-[1.15]"
+            className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.5rem] lg:leading-[1.12]"
             style={{ color: 'var(--text)' }}
           >
             Hi, I'm <span className="text-gradient">Shoaib Akhtar</span>
@@ -117,36 +101,36 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.28 }}
-            className="mt-5 text-base leading-relaxed sm:text-lg"
+            className="mt-5 max-w-lg text-base leading-relaxed sm:text-lg"
             style={{ color: 'var(--text-muted)' }}
           >
             {personalInfo.tagline}
           </motion.p>
 
           <motion.div
-        initial={{ opacity: 0, y: 16 }}
-         animate={{ opacity: 1, y: 0 }}
-         transition={{ duration: 0.45 }}
-  className="mb-5 flex w-full items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium sm:inline-flex sm:w-auto sm:justify-start"
-  style={{ border: '1px solid var(--accent)', background: 'var(--accent-soft)', color: 'var(--accent)' }}
->
-       <span className="relative flex h-2 w-2">
-       <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-50" style={{ background: 'var(--accent)' }} />
-       <span className="relative inline-flex h-2 w-2 rounded-full" style={{ background: 'var(--accent)' }} />
-       </span>
-      🙋🏻‍♂️
-    </motion.div>
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.38 }}
+            className="mt-7 flex flex-wrap items-center gap-3"
+          >
+            <a href="#projects" onClick={(event) => { event.preventDefault(); document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' }) }} className="btn-primary">
+              View Projects <ArrowRight size={16} />
+            </a>
+            <a href="#contact" onClick={(event) => { event.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }} className="btn-ghost">
+              Contact
+            </a>
+          </motion.div>
 
           <motion.div
-            initial={{ opacity: 0 }}
+            initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.45, delay: 0.5 }}
-            className="mt-8 flex items-center gap-3"
+            transition={{ duration: 0.45, delay: 0.48 }}
+            className="mt-4 flex items-center gap-1"
           >
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 transition-colors" style={{ color: 'var(--text-dim)' }} aria-label="GitHub">
+            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]" style={{ color: 'var(--text-dim)' }} aria-label="GitHub">
               <Github size={20} />
             </a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 transition-colors" style={{ color: 'var(--text-dim)' }} aria-label="LinkedIn">
+            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" className="rounded-lg p-2 transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--accent)]" style={{ color: 'var(--text-dim)' }} aria-label="LinkedIn">
               <Linkedin size={20} />
             </a>
           </motion.div>
@@ -154,7 +138,7 @@ export default function Hero() {
 
         <div className="hidden lg:block"><CodeWindow /></div>
       </div>
-      <div className="relative z-10 mx-auto w-full max-w-md px-5 pb-12 lg:hidden"><CodeWindow /></div>
+      <div className="relative z-10 mx-auto w-full max-w-md px-5 lg:hidden"><CodeWindow /></div>
     </section>
   )
 }

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ExternalLink, Github } from 'lucide-react'
+import { ArrowUpRight, Github, Globe2, Server } from 'lucide-react'
 import { projects } from '../data/portfolioData'
 
 const badgeClass = {
@@ -9,76 +9,83 @@ const badgeClass = {
   violet: 'badge-build',
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.45, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] } }),
+const cardVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: (index) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.32, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] },
+  }),
 }
 
 function ProjectCard({ project, index }) {
   return (
     <motion.article
-      variants={fadeUp}
+      variants={cardVariants}
       custom={index}
-      className={`card group flex flex-col overflow-hidden ${project.featured ? 'card-featured' : ''}`}
+      whileHover={{ y: -3 }}
+      className={`card group flex h-full flex-col overflow-hidden ${project.featured ? 'card-featured' : ''}`}
     >
       {project.featured && (
-        <div className="h-[3px] w-full opacity-70" style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }} />
+        <div className="h-1 w-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400 opacity-75 transition-opacity group-hover:opacity-100" />
       )}
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <div className="mb-3.5 flex flex-wrap items-start justify-between gap-2">
-          <div>
-            <h3 className="text-lg font-semibold sm:text-xl" style={{ color: 'var(--text)' }}>
+      <div className="flex flex-1 flex-col p-5">
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em]" style={{ color: 'var(--accent)' }}>
+              {project.category || (project.featured ? 'Featured project' : 'Project')}
+            </p>
+            <h3 className="text-lg font-bold leading-tight tracking-tight" style={{ color: 'var(--text)' }}>
               {project.shortName || project.name}
             </h3>
-            {project.shortName && project.shortName !== project.name && (
-              <p className="mt-0.5 text-xs" style={{ color: 'var(--text-dim)' }}>{project.name}</p>
-            )}
           </div>
           <span className={`badge shrink-0 ${badgeClass[project.statusColor] || 'badge-done'}`}>
             {project.status}
           </span>
         </div>
 
-        <p className="mb-4 text-sm leading-relaxed" style={{ color: 'var(--text-muted)' }}>{project.description}</p>
-
-        {project.note && (
-          <p className="mb-4 rounded-lg px-3 py-2 text-xs" style={{ border: '1px solid rgba(251,191,36,0.25)', background: 'rgba(251,191,36,0.06)', color: '#fbbf24' }}>
-            {project.note}
-          </p>
-        )}
+        <p className="mb-3 line-clamp-2 text-xs leading-5 sm:text-[13px]" style={{ color: 'var(--text-muted)' }}>
+          {project.description}
+        </p>
 
         {project.features?.length > 0 && (
-          <ul className="mb-5 grid gap-1.5 sm:grid-cols-2">
-            {project.features.slice(0, 6).map((f) => (
-              <li key={f} className="flex items-start gap-2 text-xs" style={{ color: 'var(--text-dim)' }}>
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full" style={{ background: 'var(--accent)' }} />
-                {f}
+          <ul className="mb-4 space-y-1.5">
+            {project.features.slice(0, 4).map((feature) => (
+              <li key={feature} className="flex min-w-0 items-center gap-2 text-xs leading-5" style={{ color: 'var(--text-muted)' }}>
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: 'var(--accent)' }} />
+                <span className="truncate">{feature}</span>
               </li>
             ))}
           </ul>
         )}
 
-        <div className="mb-5 flex flex-wrap gap-1.5">
-          {project.tech.map((t) => (
-            <span key={t} className="rounded-md px-2 py-0.5 text-[11px] font-medium" style={{ background: 'var(--bg)', color: 'var(--text-dim)', border: '1px solid var(--border)' }}>
-              {t}
+        <div className="mb-4 flex flex-wrap gap-1.5">
+          {project.tech.map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full px-2 py-0.5 text-[10px] font-medium"
+              style={{ color: 'var(--text-muted)', background: 'var(--accent-soft)', border: '1px solid color-mix(in srgb, var(--accent) 16%, var(--border))' }}
+            >
+              {technology}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto flex items-center gap-2.5">
+        <div className="mt-auto flex flex-wrap items-center gap-2 border-t pt-3" style={{ borderColor: 'var(--border)' }}>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !px-3.5 !py-2 !text-xs">
-              Live Demo <ExternalLink size={12} />
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !px-3 !py-1.5 !text-[11px]">
+              <Globe2 size={13} /> Live Demo <ArrowUpRight size={12} />
             </a>
           )}
           {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-3.5 !py-2 !text-xs">
-              <Github size={12} /> Code
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-3 !py-1.5 !text-[11px]">
+              <Github size={13} /> GitHub <ArrowUpRight size={12} />
             </a>
           )}
-          {!project.liveUrl && !project.githubUrl && (
-            <span className="text-xs" style={{ color: 'var(--text-dim)' }}>Links coming soon</span>
+          {project.apiUrl && (
+            <a href={project.apiUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost !px-3 !py-1.5 !text-[11px]">
+              <Server size={13} /> API <ArrowUpRight size={12} />
+            </a>
           )}
         </div>
       </div>
@@ -87,29 +94,32 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
-  const featured = projects.filter((p) => p.featured)
-  const others = projects.filter((p) => !p.featured)
-
   return (
     <section id="projects" className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.45 }}>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.32 }}
+        >
           <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Projects</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Things I've built</h2>
-          <p className="mt-3 max-w-2xl" style={{ color: 'var(--text-muted)' }}>
-            Projects that showcase backend systems, full-stack products, and practical engineering.
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Selected work</h2>
+          <p className="mt-2 max-w-2xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
+            Full-stack products built around thoughtful workflows, reliable systems, and useful insights.
           </p>
         </motion.div>
 
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-40px' }} className="mt-11 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-7 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
+          ))}
         </motion.div>
-
-        {others.length > 0 && (
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-40px' }} className="mt-5 grid gap-5 md:grid-cols-2">
-            {others.map((p, i) => <ProjectCard key={p.id} project={p} index={i} />)}
-          </motion.div>
-        )}
       </div>
     </section>
   )
