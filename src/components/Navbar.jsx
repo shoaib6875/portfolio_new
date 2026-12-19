@@ -30,8 +30,8 @@ export default function Navbar({ activeSection }) {
             <div
               className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold transition-transform group-hover:scale-105"
               style={{
-                background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-                color: theme === 'dark' ? '#05070c' : '#fff',
+                background: 'linear-gradient(135deg, var(--accent), var(--accent-cyan), var(--accent-2))',
+                color: theme === 'dark' ? '#0b0f19' : '#fff',
               }}
             >
               SA

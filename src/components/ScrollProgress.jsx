@@ -9,7 +9,7 @@ export default function ScrollProgress() {
       className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] origin-left"
       style={{
         scaleX,
-        background: 'linear-gradient(90deg, var(--accent), var(--accent-2))',
+        background: 'linear-gradient(90deg, var(--accent), var(--accent-cyan), var(--accent-2))',
       }}
       aria-hidden="true"
     />

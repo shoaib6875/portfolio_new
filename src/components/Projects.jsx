@@ -103,11 +103,7 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.32 }}
         >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Projects</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Selected work</h2>
-          <p className="mt-2 max-w-2xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
-            Full-stack products built around thoughtful workflows, reliable systems, and useful insights.
-          </p>
+          <h2 className="section-heading text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Projects</h2>
         </motion.div>
 
         <motion.div

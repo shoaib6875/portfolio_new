@@ -21,21 +21,14 @@ export const personalInfo = {
 
 
 export const about = {
-  intro: `I'm Shoaib Akhtar, a final-year B.Tech student at Maharaja Surajmal Institute of Technology (MSIT), Delhi, from the 2027 batch. I also hold a Diploma in Computer Engineering from Jamia Millia Islamia.`,
-  body: `I specialize in Java backend development and full-stack web applications, and I have hands-on experience with React.js, Next.js, Spring Boot, FastAPI, databases, Docker, and AWS. During my DevOps / Cloud internship at Ikeda Limited (Finkeda), I worked with EC2, RDS, auto-scaling, CI/CD pipelines, and Kibana log syncing.`,
-  closing: `I'm driven by clean architecture, scalable systems, and practical software that solves real problems. I'm looking for opportunities where I can contribute across backend, full-stack, and cloud engineering.`,
-  currentlyExploring: [
-    "Advanced Java",
-    "Spring Boot",
-    "LangGraph and AI workflows",
-    "FastAPI",
-    "AWS and DevOps",
-  ],
+  intro: `Final-year B.Tech student at Maharaja Surajmal Institute of Technology (MSIT), Delhi (2027 batch), with a Diploma in Computer Engineering from Jamia Millia Islamia.`,
+  body: `At Ikeda Limited (Finkeda), I worked with AWS EC2/RDS, auto-scaling, CI/CD pipelines, and Kibana log syncing. I build backend and full-stack applications with Java, React, Python, and cloud technologies.`,
+  closing: `I enjoy building reliable backend systems and polished full-stack products.`,
+  currentlyExploring: ["Spring Boot", "Cloud infrastructure", "AI workflows"],
   stats: [
-    { label: "Final Year", value: "B.Tech Student" },
-    { label: "Focus", value: "Java + Spring Boot" },
-    { label: "Experience", value: "AWS & DevOps" },
-    { label: "Projects", value: "Full Stack" },
+    { label: "Education", value: "MSIT · 2027" },
+    { label: "Focus", value: "Backend & Full-Stack" },
+    { label: "Cloud", value: "AWS / DevOps" },
   ],
 };
 
@@ -155,28 +148,18 @@ export const experience = [
 
 export const education = [
   {
-    degree: "Bachelor of Technology (B.Tech)",
-    institution: "Maharaja Surajmal Institute of Technology (MSIT), Delhi",
-    field: "Computer Science / Information Technology",
-    status: "Final year · 2027 batch",
-  },
-  {
     degree: "Diploma in Computer Engineering",
     institution: "Jamia Millia Islamia, Delhi",
     field: "Computer Science Engineering",
-    status: "Diploma completed",
+    status: "Completed Jan 2024",
   },
-];
-
-
-
-export const journey = [
-  { stage: "Foundation", description: "Core CS fundamentals & programming basics" },
-  { stage: "Web Development", description: "HTML, CSS, JavaScript & modern web" },
-  { stage: "MERN Stack", description: "Full-stack apps with MongoDB, Express, React, Node" },
-  { stage: "Cloud & DevOps", description: "AWS, CI/CD, Docker & production systems" },
-  { stage: "Java Backend", description: "Spring Boot, REST APIs & scalable services" },
-  { stage: "Full-Stack Products", description: "Building complete, production-ready applications" },
+  {
+    degree: "Bachelor of Technology (B.Tech)",
+    institution: "Maharaja Surajmal Institute of Technology (MSIT), Delhi",
+    field: "Computer Science / Information Technology",
+    status: "Aug 2024 - May 2027",
+    highlight: "Final-year student · 2027 batch",
+  },
 ];
 
 export const whatIBuild = [

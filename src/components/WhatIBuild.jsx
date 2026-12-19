@@ -9,8 +9,7 @@ export default function WhatIBuild() {
     <section className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.32 }}>
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Focus</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>What I like building</h2>
+          <h2 className="section-heading text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>What I Build</h2>
         </motion.div>
 
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

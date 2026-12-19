@@ -4,53 +4,73 @@ import { education } from '../data/portfolioData'
 
 export default function Education() {
   return (
-    <section id="education" className="relative py-12 md:py-16">
+    <section id="education" className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <motion.div
+        <motion.h2
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.32 }}
-          className="mb-4"
+          transition={{ duration: 0.3 }}
+          className="section-heading text-3xl font-bold tracking-tight sm:text-4xl"
+          style={{ color: 'var(--text)' }}
         >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            Education
-          </p>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl" style={{ color: 'var(--text)' }}>
-            Academic background
-          </h2>
-        </motion.div>
+          Education
+        </motion.h2>
 
-        <div className="grid gap-3 md:grid-cols-2">
-          {education.map((edu, i) => (
-            <motion.div
-              key={`${edu.institution}-${edu.degree}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+        <div className="relative mt-5">
+          <div
+            className="absolute bottom-3 left-2.5 top-3 w-px sm:left-3"
+            style={{ background: 'linear-gradient(to bottom, var(--accent), var(--accent-2), var(--border))' }}
+          />
+
+          {education.map((item, index) => (
+            <motion.article
+              key={`${item.institution}-${item.degree}`}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.32, delay: i * 0.06 }}
-              className="card p-5"
+              transition={{ duration: 0.3, delay: index * 0.06 }}
+              className="relative mb-3 pl-8 last:mb-0 sm:pl-10"
             >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
-                <div
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl"
-                  style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
-                >
-                  <GraduationCap size={20} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold" style={{ color: 'var(--text)' }}>
-                    {edu.degree}
-                  </h3>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--text-muted)' }}>
-                    {edu.institution}
-                  </p>
-                  <p className="mt-1 text-sm" style={{ color: 'var(--text-dim)' }}>
-                    {edu.field} · <span style={{ color: 'var(--accent)' }}>{edu.status}</span>
-                  </p>
+              <span
+                className="absolute left-1 top-4 flex h-4 w-4 items-center justify-center rounded-full sm:left-1.5"
+                style={{ border: '2px solid var(--accent)', background: 'var(--bg)' }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
+              </span>
+
+              <div className="card p-3 sm:p-4">
+                <div className="flex min-w-0 items-start gap-2.5">
+                  <div
+                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                    style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                  >
+                    <GraduationCap size={16} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1">
+                      <h3 className="text-sm font-semibold sm:text-base" style={{ color: 'var(--text)' }}>
+                        {item.degree}
+                      </h3>
+                      <span
+                        className="w-fit shrink-0 rounded-full px-2 py-0.5 text-[10px] font-medium"
+                        style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}
+                      >
+                        {item.status}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs sm:text-sm" style={{ color: 'var(--text-muted)' }}>
+                      {item.institution}
+                    </p>
+                    {item.highlight && (
+                      <p className="mt-0.5 text-xs" style={{ color: 'var(--text-dim)' }}>
+                        {item.highlight}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

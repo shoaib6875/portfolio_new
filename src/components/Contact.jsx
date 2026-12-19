@@ -42,8 +42,7 @@ export default function Contact() {
           transition={{ duration: 0.32 }}
           className="text-center"
         >
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Contact</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Let's Build Something Great.</h2>
+          <h2 className="section-heading mx-auto text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Contact</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base" style={{ color: 'var(--text-muted)' }}>
             I'm always interested in discussing software engineering, backend development, full-stack projects and new opportunities.
           </p>

@@ -12,8 +12,7 @@ export default function Experience() {
     <section id="experience" className="section-pad relative">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <motion.div initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.32 }}>
-          <p className="mb-2 text-sm font-medium uppercase tracking-wider" style={{ color: 'var(--accent)' }}>Experience</p>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Professional experience</h2>
+          <h2 className="section-heading text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: 'var(--text)' }}>Experience</h2>
         </motion.div>
 
         <div className="relative mt-7">
