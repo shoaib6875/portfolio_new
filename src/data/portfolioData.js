@@ -83,7 +83,7 @@ export const projects = [
     statusColor: "emerald",
     featured: true,
     image: null,
-    liveUrl: null,
+    liveUrl: "https://renewiq-smart-billing.netlify.app/",
     githubUrl: "https://github.com/shoaib6875/RenewIQ",
     tech: ["Spring Boot", "PostgreSQL", "React.js", "REST APIs", "GitHub Actions"],
     features: [

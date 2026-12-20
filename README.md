@@ -3,7 +3,6 @@
 Premium personal portfolio with **Dark / Light mode**, cyan–indigo accent system, and recruiter-focused layout.
 
 ## Tech
-
 - React 18 + Vite
 - Tailwind CSS v4
 - Framer Motion
