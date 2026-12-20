@@ -54,8 +54,8 @@ export const skills = {
 export const projects = [
   {
     id: 1,
-    name: "IncidentIQ",
-    shortName: "IncidentIQ",
+    name: "OpsGuard — AI Incident Response Agent",
+    shortName: "OpsGuard",
     description:
       "Full-stack AI-assisted incident investigation platform using a fixed LangGraph workflow with SSE streaming and simulated rollback approval.",
     status: "Live",
