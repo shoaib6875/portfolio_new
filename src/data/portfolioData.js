@@ -55,7 +55,7 @@ export const projects = [
   {
     id: 1,
     name: "OpsGuard — AI Incident Response Agent",
-    shortName: "OpsGuard",
+    shortName: "OpsGuard — AI Incident Response Agent",
     description:
       "Full-stack AI-assisted incident investigation platform using a fixed LangGraph workflow with SSE streaming and simulated rollback approval.",
     status: "Live",
